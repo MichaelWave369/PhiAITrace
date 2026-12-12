@@ -1,0 +1,13 @@
+{
+  "manifest_version":3,
+  "name":"PhiAITrace",
+  "version":"0.1.0",
+  "description":"Understand observable AI activity and explore its infrastructure and environmental impact.",
+  "permissions":["activeTab","storage","webRequest"],
+  "optional_host_permissions":["https://chatgpt.com/*","https://claude.ai/*","https://gemini.google.com/*","https://api.openai.com/*","https://api.anthropic.com/*","https://generativelanguage.googleapis.com/*"],
+  "incognito":"not_allowed",
+  "minimum_chrome_version":"120",
+  "background":{"service_worker":"background.js","type":"module"},
+  "action":{"default_title":"PhiAITrace • inspect AI activity","default_popup":"popup.html"},
+  "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; connect-src 'none'"}
+}
