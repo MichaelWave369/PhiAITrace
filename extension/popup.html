@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhiAITrace</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="mark" aria-hidden="true">Φ</div><div><h1>AITrace</h1><p>See the intelligence. Know the impact.</p></div><span class="tag">R0.1</span></header>
+<nav aria-label="Sections"><button data-view="observe" aria-pressed="true">Observe</button><button data-view="impact" aria-pressed="false">Impact lab</button><button data-view="ledger" aria-pressed="false">Ledger</button></nav>
+<main>
+<section id="observe">
+  <div class="panel"><span class="eyebrow">CURRENT TAB</span><h2 id="service">Checking…</h2><p id="signal" role="status"></p><p id="explanation"></p><p id="time" class="muted"></p></div>
+  <div class="panel"><h3>What happens behind the screen?</h3><ol class="path"><li>Your device sends a request</li><li>Networks route it to a service</li><li>Computing hardware may run a model</li><li>Electricity powers hardware; cooling removes heat</li><li>A result can return to your device</li></ol><p class="muted">Typical remote AI flow — not a trace of this request.</p>
+  <dl><dt>Physical data center</dt><dd>Unknown</dd><dt>Hardware / model</dt><dd>Unknown</dd><dt>Actual energy, emissions, water</dt><dd>Unknown</dd></dl><p class="muted">A service domain or network edge does not reveal the physical machine or its environmental footprint.</p></div>
+  <div class="panel"><h3>Optional activity monitoring</h3><p>Allow observation of matching request methods and routes on six named AI hosts. No contents, headers, tokens or prompts are collected. An AI? badge means a matching request was seen, not proven inference.</p><p id="permission" role="status"></p><button id="enable">Enable monitoring</button> <button id="disable" class="secondary">Revoke access</button></div>
+</section>
+<section id="impact" hidden>
+  <div class="panel"><span class="eyebrow">HYPOTHETICAL • NOT TELEMETRY</span><h2>Build an impact scenario</h2><p>Explore how energy, electricity sources and cooling change outcomes. Defaults are invented teaching inputs, not estimates for any provider.</p>
+  <form id="calculator">
+  <label>Number of requests<input name="requests" type="number" min="0" max="1000000" step="1" value="100" required></label>
+  <div class="pair"><label>Low IT Wh/request<input name="whLow" type="number" min="0" max="10000" step="any" value="0.3" required></label><label>High IT Wh/request<input name="whHigh" type="number" min="0" max="10000" step="any" value="3" required></label></div>
+  <label>Facility power multiplier (PUE)<input name="pue" type="number" min="1" max="5" step="any" value="1.2" required></label>
+  <label>Electricity carbon intensity (g CO₂e/kWh)<input name="carbon" type="number" min="0" max="3000" step="any" value="400" required></label>
+  <label>Direct consumptive cooling water (L/IT kWh)<input name="water" type="number" min="0" max="100" step="any" value="0.5" required></label>
+  <button type="submit">Calculate scenario</button>
+  </form><p class="muted" id="calc-error" role="alert"></p><div id="results" aria-live="polite"></div><p class="muted">Includes only modeled operational facility electricity and direct consumptive cooling water. Excludes training, hardware manufacture, network energy and indirect water. Water withdrawal is not the same as consumption.</p></div>
+</section>
+<section id="ledger" hidden>
+  <div class="panel"><h2>Your local ledger</h2><label class="check"><input type="checkbox" id="history"> Keep up to 200 matching-request records on this device</label><p>Off by default. Disabling deletes saved history. No URL, prompt, headers, credentials or page content stored. Requests are not a count of completed AI tasks.</p><p id="ledger-status" role="status"></p><button id="export">Export JSON</button> <button id="clear" class="secondary">Clear history</button><ol id="events" class="events"></ol></div>
+  <div class="panel"><h3>Evidence guide</h3><dl><dt>Observed</dt><dd>A matching network request was visible to the browser.</dd><dt>Inferred</dt><dd>Purpose inferred from a route; model execution is not confirmed.</dd><dt>Scenario</dt><dd>Arithmetic with user inputs, not measurements.</dd><dt>Unknown</dt><dd>Not enough evidence; never filled in with a guess.</dd></dl></div>
+</section>
+</main><footer>Local only · No tracking · No external calls</footer><script type="module" src="popup.js"></script></body></html>
